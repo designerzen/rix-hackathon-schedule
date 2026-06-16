@@ -1,0 +1,1159 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RIX Hackathon Schedule</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="node_modules/reveal.js/dist/reveal.css">
+  <link rel="stylesheet" href="node_modules/reveal.js/dist/theme/white.css">
+  <style>
+        :root {
+            color-scheme: light;
+            --ink: #17212b;
+            --muted: #5d6b78;
+            --line: #d7e1e8;
+            --paper: #f7fafc;
+            --panel: #ffffff;
+            --header: #0f3f56;
+            --accent: #197278;
+            --accent-soft: #e8f4f3;
+            --warm: #f8efe2;
+            --weekend: #eef2f7;
+            --shadow: 0 18px 55px rgba(22, 42, 54, 0.12);
+            --font-main: "Readex Pro", Arial, Helvetica, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: var(--font-main);
+            line-height: 1.5;
+            color: var(--ink);
+            background:
+                linear-gradient(180deg, rgba(15, 63, 86, 0.12), rgba(247, 250, 252, 0) 360px),
+                var(--paper);
+        }
+
+        [hidden]{
+            display: none;
+        }
+
+        .page {
+            width: min(1180px, calc(100% - 32px));
+            margin: 0 auto;
+            padding: 40px 0 56px;
+        }
+
+        header {
+            display: grid;
+            gap: 18px;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            width: fit-content;
+            margin: 0;
+            padding: 5px 10px;
+            border: 1px solid rgba(25, 114, 120, 0.3);
+            border-radius: 999px;
+            color: var(--accent);
+            background: var(--accent-soft);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            max-width: 820px;
+            margin: 0;
+            color: var(--header);
+            font-size: clamp(2.2rem, 4vw, 4.4rem);
+            line-height: 1.02;
+            letter-spacing: 0;
+        }
+
+        .intro {
+            max-width: 760px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.06rem;
+        }
+
+        .summary {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 26px 0 28px;
+        }
+
+        .summary-item {
+            padding: 16px 18px;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.82);
+        }
+
+        .summary-item strong {
+            display: block;
+            color: var(--header);
+            font-size: 1.35rem;
+            line-height: 1.15;
+        }
+
+        .summary-item span {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .deck-heading {
+            display: flex;
+            align-items: end;
+            justify-content: space-between;
+            gap: 18px;
+            margin: 34px 0 14px;
+        }
+
+        .deck-heading h2 {
+            margin: 0;
+            color: var(--header);
+            font-size: clamp(1.7rem, 3vw, 2.7rem);
+            line-height: 1.1;
+        }
+
+        .deck-heading p {
+            max-width: 440px;
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+            text-align: right;
+        }
+
+        .deck-shell {
+            height: min(820px, calc(100vh - 36px));
+            min-height: 620px;
+            margin-bottom: 34px;
+            overflow: hidden;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: #f8fbfc;
+            box-shadow: var(--shadow);
+        }
+
+    .reveal {
+      color: var(--ink);
+      font-family: var(--font-main);
+    }
+
+        .reveal .slides {
+            text-align: left;
+        }
+
+        .reveal .slides section {
+            height: 100%;
+            overflow: hidden;
+      padding: 38px 72px 74px;
+        }
+
+        .reveal h2,
+        .reveal h3,
+        .reveal p {
+            margin: 0;
+            letter-spacing: 0;
+            text-transform: none;
+        }
+
+        .reveal h2 {
+      max-width: 960px;
+      color: var(--header);
+      font-size: 1.2em;
+      font-weight: 700;
+      line-height: 1.12;
+            overflow-wrap: break-word;
+            text-wrap: balance;
+        }
+
+        .slide-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+            color: var(--accent);
+      font-size: 0.44em;
+      font-weight: 700;
+            letter-spacing: 0;
+            text-transform: uppercase;
+        }
+
+        .slide-kicker::before {
+            content: "";
+            width: 38px;
+            height: 4px;
+            border-radius: 999px;
+            background: var(--accent);
+        }
+
+        .slide-date {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+      font-size: 0.46em;
+      font-weight: 600;
+        }
+
+        .slide-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+      width: min(1040px, 100%);
+      margin-top: 22px;
+      padding: 22px 34px;
+            min-height: 0;
+            border-left: 8px solid var(--accent);
+            border-radius: 8px;
+      background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(4px);
+            box-shadow: 0 18px 44px rgba(22, 42, 54, 0.16);
+        }
+
+        .agenda-card {
+            display: grid;
+      grid-template-columns: 170px minmax(0, 1fr);
+      gap: 24px;
+      min-height: 0;
+      padding: 14px 0;
+            border-top: 1px solid rgba(23, 33, 43, 0.14);
+            background: transparent;
+            box-shadow: none;
+        }
+
+        .agenda-card:first-child {
+            border-top: 0;
+        }
+
+        .agenda-card.wide {
+            grid-column: auto;
+        }
+
+        .agenda-card h3 {
+            margin: 0;
+            color: var(--header);
+      font-size: 0.58em;
+      font-weight: 700;
+      line-height: 1.15;
+        }
+
+        .agenda-card p,
+        .agenda-card li {
+      color: #24313d;
+      font-size: 0.48em;
+      line-height: 1.34;
+      font-weight: 400;
+        }
+
+        .agenda-card ul {
+            margin: 6px 0 0;
+            padding-left: 1.1em;
+        }
+
+        .agenda-meta {
+      margin-top: 6px;
+      padding-top: 0;
+      color: #445463;
+      font-size: 0.4em;
+      line-height: 1.32;
+    }
+
+        .slide-note {
+            display: inline-flex;
+            width: fit-content;
+            margin-top: 8px;
+            padding: 3px 8px;
+            border-radius: 999px;
+            color: #155d45;
+            background: #dff3e9;
+      font-size: 0.34em;
+      font-weight: 700;
+        }
+
+        .reveal .controls {
+            color: var(--accent);
+        }
+
+        .reveal .progress {
+            color: var(--accent);
+        }
+
+        .table-shell {
+            overflow-x: auto;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            background: var(--panel);
+            box-shadow: var(--shadow);
+        }
+
+        table {
+            width: 100%;
+            min-width: 980px;
+            border-collapse: collapse;
+            table-layout: fixed;
+        }
+
+        caption {
+            padding: 18px 20px;
+            color: var(--muted);
+            font-weight: 700;
+            text-align: left;
+            background: #fbfdfe;
+            border-bottom: 1px solid var(--line);
+        }
+
+        col.day {
+            width: 11%;
+        }
+
+        col.date {
+            width: 10%;
+        }
+
+        col.session {
+            width: 21%;
+        }
+
+        col.lunch {
+            width: 14%;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 1;
+            padding: 14px 16px;
+            color: #ffffff;
+            background: var(--header);
+            font-size: 0.86rem;
+            letter-spacing: 0;
+            text-align: left;
+            text-transform: uppercase;
+        }
+
+        tbody th,
+        td {
+            vertical-align: top;
+            padding: 16px;
+            border-top: 1px solid var(--line);
+            font-size: 0.94rem;
+        }
+
+        tbody th {
+            color: var(--header);
+            font-size: 1rem;
+            text-align: left;
+            background: #f8fbfc;
+        }
+
+        td {
+            color: #24313d;
+        }
+
+        tr.weekend th,
+        tr.weekend td {
+            background: var(--weekend);
+        }
+
+        tr.key-day th,
+        tr.key-day td {
+            background: var(--warm);
+        }
+
+        .date {
+            color: var(--muted);
+            font-weight: 700;
+        }
+
+        .cell-title {
+            display: block;
+            margin-bottom: 6px;
+            color: var(--header);
+            font-weight: 700;
+        }
+
+        .meta {
+            display: block;
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        .confirmed {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 2px 7px;
+            border-radius: 999px;
+            color: #155d45;
+            background: #dff3e9;
+            font-size: 0.78rem;
+            font-weight: 700;
+        }
+
+        footer {
+            margin-top: 20px;
+            color: var(--muted);
+            font-size: 0.88rem;
+        }
+
+        @media (max-width: 760px) {
+            .page {
+                width: min(100% - 20px, 1180px);
+                padding-top: 24px;
+            }
+
+            h1 {
+                font-size: 2.35rem;
+            }
+
+            .summary {
+                grid-template-columns: 1fr;
+            }
+
+            .deck-heading {
+                display: block;
+            }
+
+            .deck-heading p {
+                margin-top: 8px;
+                text-align: left;
+            }
+
+            .deck-shell {
+                min-height: 680px;
+            }
+
+            .reveal .slides section {
+                padding: 24px 28px 70px;
+            }
+
+            .slide-grid {
+                width: 100%;
+                padding: 14px 18px;
+            }
+
+            .agenda-card {
+                grid-template-columns: 1fr;
+                gap: 4px;
+            }
+
+            caption {
+                padding: 14px 16px;
+            }
+        }
+
+        @media print {
+            body {
+                background: #ffffff;
+            }
+
+            .page {
+                width: 100%;
+                padding: 0;
+            }
+
+            .summary,
+            .deck-heading,
+            .deck-shell,
+            footer {
+                display: none;
+            }
+
+            .table-shell {
+                overflow: visible;
+                box-shadow: none;
+            }
+
+            table {
+                min-width: 0;
+                font-size: 10pt;
+            }
+
+            thead th {
+                position: static;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="page">
+     
+        <section class="deck-shell" aria-label="RIX Hackathon day-by-day slides">
+            <div class="reveal">
+                <div class="slides">
+                    <section data-background-image="assets/backgrounds/01-arrival.png" data-background-size="cover"
+                        data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Sunday</p>
+                        <h2>Arrival Day</h2>
+                        <date class="slide-date" datetime="2026-06-14">14 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Arrival at LHR T3, 08:00-11:00, plus coach transfer.</p>
+                                <p class="agenda-meta">Coach Hire My Bus 4U Ref: 794494. Heathrow T3, 12:30 pm. Staff:
+                                    Gosia/Nic.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>Lunch break during check-in programme.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Check-in, orientation, campus tour, and health and safety briefing.</p>
+                                <p class="agenda-meta">Staff: Gosia/Nic.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Welcome! pizza night.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/02-programme-introduction.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Monday</p>
+                        <h2>Programme Introduction</h2>
+                        <date class="slide-date" datetime="2026-06-15">15 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Location: Ground Floor RDCS. Time: 9 am-12:30 pm.</p>
+                                <ul>
+                                    <li>Introduction to programme.</li>
+                                    <li>Maker space tour</li>
+                                    <li>Co-researchers at RIX, poster review, and problem domains.</li>
+                                </ul>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>12:30-1:30 pm lunch break.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Group considers problem domains.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Late afternoon bus tour of London</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/03-travel-participation.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Tuesday</p>
+                        <h2>Travel and Participation</h2>
+                        <date class="slide-date" datetime="2026-06-16">16 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>"Mind the Gap" by John Hersov (2024), 2-hour interactive session.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>12:30-1:30 pm lunch break.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Introduction to co-production and participation in research with Transport for London, Michael Barratt MBE, Winnie Lam, and Tarka the guide dog.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Wheelchair Basketball at UEL Sports Dock, Arena 2. Time: 5-7 pm.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/04-olympic-park.png" data-background-size="cover"
+                        data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Wednesday</p>
+                        <h2>Workshop and Olympic Park</h2>
+                        <date class="slide-date" datetime="2026-06-17">17 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Workshop session with Kate and Nic.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>12:30-1:30 pm lunch break.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Olympic Park visit led by Paul</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/05-charlton-park.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Thursday</p>
+                        <h2>Reflection and Charlton Park</h2>
+                        <date class="slide-date" datetime="2026-06-18">18 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Helen reflection session, Charlton Park visit prep, and travel.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>Travel time: 11 am-12 pm. Short lunch break in Woolwich</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Visit Charlton Park. Time: 12:45-4 pm.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/06-hackathon.png" data-background-size="cover"
+                        data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Friday</p>
+                        <h2>Hackathon</h2>
+                        <date class="slide-date" datetime="2026-06-19">19 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card wide">
+                                <h3>All Day</h3>
+                                <p>All of RDCS Ground Floor Event Space, both sides, plus Community Hub.</p>
+                            </article>
+                            <article class="agenda-card wide">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/07-free-time-saturday.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Saturday</p>
+                        <h2>Free Time</h2>
+                        <date class="slide-date" datetime="2026-06-20">20 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card wide">
+                                <h3>All Day</h3>
+                                <p>Free time.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/08-free-time-sunday.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Sunday</p>
+                        <h2>Free Time</h2>
+                        <date class="slide-date" datetime="2026-06-21">21 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card wide">
+                                <h3>All Day</h3>
+                                <p>Free time.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/09-google-stadium.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Monday</p>
+                        <h2>Google ADC and Spurs Stadium</h2>
+                        <date class="slide-date" datetime="2026-06-22">22 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Meet at Ground Floor, Cafe Side, RDCS Living Library RD.1.04 at 9:15 am. Travel time: 9:30-10:30 am.</p>
+                                <p>Visit Google Accessible Discovery Centre, 11 am-12:30 pm.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>Lunch break at Tottenham Cafe</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Tottenham Hotspur Stadium Accessibility Tour</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/10-ai-project-work.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Tuesday</p>
+                        <h2>Tutorials and AI Systems</h2>
+                        <date class="slide-date" datetime="2026-06-23">23 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Location: Hackathon Room RD.2.04. Time: 9 am-12:30 pm.</p>
+                                <p>Helen: reflections, tutorials, and project work. One-hour robot lab session with each
+                                    group led by Nic.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>12:30-1:30 pm lunch break.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Location: Hackathon Room RD.2.04. Time: 1:30-5 pm.</p>
+                                <p>Zen: AI systems and inclusivity.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/11-pearl-labs.png" data-background-size="cover"
+                        data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Wednesday</p>
+                        <h2>PEARL Labs</h2>
+                        <date class="slide-date" datetime="2026-06-24">24 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Meet at Ground Floor RDCS at 9 am. Travel time: 09:15-10:30.</p>
+                                <p>Visit PEARL Labs from 10:30-12:30.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>12:30-2:30 pm lunch break and travel back to RIX.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Location: Board Room RD.2.06. Time: 2:30-5 pm.</p>
+                                <p>Project work</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/12-finalise-projects.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Thursday</p>
+                        <h2>Finalise Projects</h2>
+                        <date class="slide-date" datetime="2026-06-25">25 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Location: Hackathon Room RD.2.04. Time: 9 am-12:30 pm.</p>
+                                <p>Finalising submissions</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>12:30-1:30 pm lunch break.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Location: Hackathon Room RD.2.04. Time: 1:30-5 pm.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Free.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/13-finale-presentations.png"
+                        data-background-size="cover" data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Friday</p>
+                        <h2>Finale and Presentations</h2>
+                        <date class="slide-date" datetime="2026-06-26">26 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card">
+                                <h3>Morning</h3>
+                                <p>Location: Hackathon Room RD.2.04. Time: 9 am-1 pm.</p>
+                                <p>Filming will be taking place. SS students final Hackathon preparations.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Lunch</h3>
+                                <p>1-2 pm lunch break.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Afternoon</h3>
+                                <p>Location: Hackathon Room RD.2.04. Time: 2-4 pm.</p>
+                                <p>Hackathon finale and presentations. Filming will be taking place.</p>
+                            </article>
+                            <article class="agenda-card">
+                                <h3>Evening</h3>
+                                <p>Farewell</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/14-va-museum.png" data-background-size="cover"
+                        data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Saturday</p>
+                        <h2>V&amp;A Museum</h2>
+                        <date class="slide-date" datetime="2026-06-27">27 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card wide">
+                                <h3>Day Plan</h3>
+                                <p>Visit V&amp;A Museum.</p>
+                            </article>
+                            <article class="agenda-card wide">
+                                <h3>Evening</h3>
+                                <p>Free time.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <section data-background-image="assets/backgrounds/15-departures.png" data-background-size="cover"
+                        data-background-position="center" data-background-opacity="0.62">
+                        <p class="slide-kicker">Sunday</p>
+                        <h2>Departures</h2>
+                        <date class="slide-date" datetime="2026-06-28">28 June</date>
+                        <div class="slide-grid r-stretch">
+                            <article class="agenda-card wide">
+                                <h3>All Day</h3>
+                                <p>Departures.</p>
+                            </article>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <div class="table-shell" hidden>
+            <table>
+                <colgroup>
+                    <col class="day">
+                    <col class="date">
+                    <col class="session">
+                    <col class="lunch">
+                    <col class="session">
+                    <col class="session">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">Day</th>
+                        <th scope="col">Date</th>
+                        <th scope="col">Morning</th>
+                        <th scope="col">Lunch break</th>
+                        <th scope="col">Afternoon</th>
+                        <th scope="col">Evening</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="weekend">
+                        <th scope="row">Sunday</th>
+                        <td class="date">14 June</td>
+                        <td>
+                            <span class="cell-title">Arrival and transfer</span>
+                            Arrival at LHR T3, 08:00-11:00, plus coach transfer.<br>
+                        </td>
+                        <td>Lunch break during check-in programme.</td>
+                        <td>Check-in, orientation, campus tour, and health and safety briefing.<span class="meta">Staff:
+                                Gosia/Nic.</span></td>
+                        <td><span class="cell-title">Welcome event</span>Pizza night.<span class="meta">Gosia, Nic,
+                                Helen, Zen.</span></td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Monday</th>
+                        <td class="date">15 June</td>
+                        <td>
+                            <span class="cell-title">Introduction to programme</span>
+                            Location: Ground Floor RDCS. Time: 9 am-12:30 pm.<br>
+                            Introduction to programme, maker space tour booked for 11:00, co-researchers at RIX, poster
+                            review, and problem domains.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen, Gosia, Craig, Janet. Co-researchers: Ros,
+                                Kiran, Baljit, Ajay, Saul. Read "Mind the Gap" chapter and prepare questions for
+                                John.</span>
+                        </td>
+                        <td>12:30-1:30 pm lunch break.</td>
+                        <td>
+                            <span class="cell-title">Group work</span>
+                            Location: Ground Floor, Cafe Side RDCS. Time: 1:30-5 pm.<br>
+                            Groups review posters from previous hackathons and consider problem domains.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen, Gosia, Craig.</span>
+                        </td>
+                        <td>Late afternoon bus tour of London, weather dependent, time TBC.<span class="meta">Staff:
+                                Gosia, Helen, Zen, Hailey.</span>Free time afterwards.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Tuesday</th>
+                        <td class="date">16 June</td>
+                        <td>
+                            <span class="cell-title">Travel and mobility</span>
+                            Location: Ground Floor RDCS. Time: 9 am-12:30 pm.<br>
+                            "Mind the Gap" by John Hersov (2024), 2-hour interactive session.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen.</span>
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                        <td>12:30-1:30 pm lunch break.</td>
+                        <td>
+                            <span class="cell-title">Co-production and participation</span>
+                            Location: Ground Floor, Cafe Side RDCS or RD.2.04. Time: 1:30-5 pm.<br>
+                            Introduction to co-production and participation in research with Transport for London,
+                            Michael Barratt MBE, Winnie Lam, and Tarka the guide dog.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen, Ifeoma.</span>
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                        <td>
+                            <span class="cell-title">Wheelchair Basketball</span>
+                            Location: UEL Sports Dock, Arena 2. Time: 5-7 pm.
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Wednesday</th>
+                        <td class="date">17 June</td>
+                        <td>
+                            <span class="cell-title">Workshop session</span>
+                            Location: Ground Floor, Cafe Side, RDCS AM only. Time: 9 am-12:30 pm.<br>
+                            Workshop session with Kate and Nic.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen.</span>
+                        </td>
+                        <td>12:30-1:30 pm lunch break.</td>
+                        <td>
+                            <span class="cell-title">Olympic Park visit</span>
+                            Travel time: 1:30-2:30 pm. Visit time: 2:30-5 pm. Meet at Stratford DLR Station.<br>
+                            Olympic Park visit led by Paul. Meet up with Paul in Stratford.
+                            <span class="meta">Staff: Paul, Helen, Zen. Interns/SWS: Ian, Hailey, Khushi, Katy, Ifeoma,
+                                Kanchan TBC.</span>
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Thursday</th>
+                        <td class="date">18 June</td>
+                        <td>
+                            <span class="cell-title">Reflection and travel prep</span>
+                            Location: Ground Floor, Cafe Side, RDCS. Time: 9-11 am.<br>
+                            Helen reflection session, Charlton Park visit prep, and travel.
+                            <span class="meta">Staff: Nic, Helen, Zen.</span>
+                        </td>
+                        <td>Travel time: 11 am-12 pm. Short lunch break in Woolwich before visiting the school.</td>
+                        <td>
+                            <span class="cell-title">Charlton Park visit</span>
+                            Time: 12:45-4 pm.
+                            <span class="meta">Staff: Nic, Helen, Zen. Interns/SWS: Katy.</span>
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr class="key-day">
+                        <th scope="row">Friday</th>
+                        <td class="date">19 June</td>
+                        <td colspan="3">
+                            <span class="cell-title">Hackathon</span>
+                            All of RDCS Ground Floor Event Space, both sides, plus Community Hub.
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr class="weekend">
+                        <th scope="row">Saturday*</th>
+                        <td class="date">20 June</td>
+                        <td colspan="4">Free time.</td>
+                    </tr>
+
+                    <tr class="weekend">
+                        <th scope="row">Sunday*</th>
+                        <td class="date">21 June</td>
+                        <td colspan="4">Free time.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Monday</th>
+                        <td class="date">22 June</td>
+                        <td>
+                            <span class="cell-title">Google Accessible Discovery Centre</span>
+                            Meet at Ground Floor, Cafe Side, RDCS Living Library RD.1.04 at 9:15 am. Travel time:
+                            9:30-10:30 am.<br>
+                            Visit Google Accessible Discovery Centre, 11 am-12:30 pm.
+                            <span class="meta">Staff: Kanchan, Helen, Zen. Interns/SWS: Ian, Ifeoma, Robert, Khushi,
+                                Hailey.</span>
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                        <td>Travel time: 12:45-2 pm. Lunch break at Tottenham Cafe, 2-3 pm.</td>
+                        <td>
+                            <span class="cell-title">Tottenham Hotspur Stadium</span>
+                            Time: 3-5 pm. Accessibility Tour at 3:30 pm.
+                            <span class="meta">Staff: Kanchan plus 4 interns. 25 tickets booked.</span>
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Tuesday</th>
+                        <td class="date">23 June</td>
+                        <td>
+                            <span class="cell-title">Reflections, tutorials, project work</span>
+                            Location: Hackathon Room RD.2.04. Time: 9 am-12:30 pm.<br>
+                            Helen: reflections, tutorials, and project work. One-hour robot lab session with each group
+                            led by Nic.
+                            <span class="meta">Staff: Nic, Helen, Zen.</span>
+                        </td>
+                        <td>12:30-1:30 pm lunch break.</td>
+                        <td>
+                            <span class="cell-title">AI systems and inclusivity</span>
+                            Location: Hackathon Room RD.2.04. Time: 1:30-5 pm.<br>
+                            Session led by Zen.
+                            <span class="meta">Staff: Nic, Helen, Zen.</span>
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Wednesday</th>
+                        <td class="date">24 June</td>
+                        <td>
+                            <span class="cell-title">PEARL Labs visit</span>
+                            Meet at Ground Floor RDCS at 9 am. Travel time: 09:15-10:30.<br>
+                            Visit PEARL Labs from 10:30-12:30.
+                            <span class="meta">Staff: Nic, Helen, Zen. Interns: Ian, Robert, Khushi, Hailey,
+                                Katy.</span>
+                            <span class="confirmed">Confirmed</span>
+                        </td>
+                        <td>12:30-2:30 pm lunch break and travel back to RIX.</td>
+                        <td>
+                            <span class="cell-title">Project work</span>
+                            Location: Board Room RD.2.06. Time: 2:30-5 pm.<br>
+                            Project work on return.
+                            <span class="meta">Staff: Nic, Helen, Zen.</span>
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr>
+                        <th scope="row">Thursday</th>
+                        <td class="date">25 June</td>
+                        <td>
+                            <span class="cell-title">Finalise projects</span>
+                            Location: Hackathon Room RD.2.04. Time: 9 am-12:30 pm.<br>
+                            Finalise projects and presentations.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen.</span>
+                        </td>
+                        <td>12:30-1:30 pm lunch break.</td>
+                        <td>
+                            <span class="cell-title">Project work and buffer time</span>
+                            Location: Hackathon Room RD.2.04. Time: 1:30-5 pm.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen.</span>
+                        </td>
+                        <td>Free.</td>
+                    </tr>
+
+                    <tr class="key-day">
+                        <th scope="row">Friday</th>
+                        <td class="date">26 June</td>
+                        <td>
+                            <span class="cell-title">Final preparations</span>
+                            Location: Hackathon Room RD.2.04. Time: 9 am-1 pm.<br>
+                            Filming will be taking place. SS students final Hackathon preparations.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen.</span>
+                        </td>
+                        <td>
+                            1-2 pm lunch break.<br>
+                            <span class="meta">Separate event, 11 am-1 pm in Board Room RD.2.06: Healthy Living
+                                Community Event and care home manager focus group.</span>
+                        </td>
+                        <td>
+                            <span class="cell-title">Hackathon finale and presentations</span>
+                            Location: Hackathon Room RD.2.04. Time: 2-4 pm.<br>
+                            Filming will be taking place.
+                            <span class="meta">Staff: Nic, Kate, Helen, Zen. Co-researchers: Ajay, Saul awaiting
+                                confirmation.</span>
+                        </td>
+                        <td>
+                            <span class="cell-title">Farewell dinner</span>
+                            All RIX Team invited. Table to be booked. Time: 6 pm.
+                        </td>
+                    </tr>
+
+                    <tr class="weekend">
+                        <th scope="row">Saturday</th>
+                        <td class="date">27 June</td>
+                        <td colspan="3">Visit V&amp;A Museum.</td>
+                        <td>Free time.</td>
+                    </tr>
+
+                    <tr class="weekend">
+                        <th scope="row">Sunday</th>
+                        <td class="date">28 June</td>
+                        <td colspan="4">Departures.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+    <script type="module">
+        import Reveal from "reveal.js";
+
+        const deckReady = Reveal.initialize({
+            embedded: true,
+            controls: true,
+            progress: true,
+            slideNumber: "c/t",
+            hash: false,
+            keyboard: true,
+            overview: true,
+            transition: "slide",
+            width: 1280,
+            height: 720,
+            margin: 0.04
+        });
+
+        function getTodaySlideIndex() {
+            const today = new Date();
+            const todayMonth = today.getMonth() + 1;
+            const todayDate = today.getDate();
+            const slides = Array.from(document.querySelectorAll(".reveal .slides > section"));
+
+            return slides.findIndex((slide) => {
+                const dateElement = slide.querySelector("date[datetime]");
+
+                if (!dateElement) {
+                    return false;
+                }
+
+                const [, month, day] = dateElement.getAttribute("datetime").split("-").map(Number);
+                return month === todayMonth && day === todayDate;
+            });
+        }
+
+        Promise.resolve(deckReady).then(() => {
+            const todaySlideIndex = getTodaySlideIndex();
+
+            if (todaySlideIndex >= 0) {
+                Reveal.slide(todaySlideIndex);
+            }
+        });
+    </script>
+</body>
+
+</html>
